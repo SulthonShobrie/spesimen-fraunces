@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fraunces · satu huruf, dua jarak baca</title>
+<meta name="description" content="Spesimen interaktif Fraunces: sumbu optik 9–144 dan berat 100–900, digerakkan oleh gulir dan satu penggeser. Font oleh Undercase Type, SIL Open Font License 1.1.">
+<meta name="theme-color" content="#EDE6D8">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="scrollcraft.css">
+<link rel="stylesheet" href="assets/page.css">
+</head>
+<body>
+
+<span data-sc-progress></span>
+<div class="sc-grain" aria-hidden="true"></div>
+
+<header class="bar">
+  <a class="bar__mark" href="#atas">Fraunces<span>.</span></a>
+  <a class="bar__cta" href="https://github.com/undercasetype/Fraunces" target="_blank" rel="noopener">Unduh Fraunces</a>
+</header>
+
+<main id="atas">
+
+  <!-- 1 · PENGENALAN — pin, cue, satu kata sebesar layar -->
+  <section data-sc-act="pin" data-sc-span="2" data-sc-drift="#EDE6D8">
+    <div data-sc-stage class="hero__stage">
+      <p class="ui hero__meta" data-sc-cue="0 0.9 0">
+        <span>Undercase Type</span><span>Dirilis 2020</span><span>OFL 1.1</span>
+      </p>
+
+      <div class="hero__center">
+        <p class="hero__ghost" aria-hidden="true" data-sc-parallax="0.16">144</p>
+        <h1 class="hero__word" data-sc-cue="0 0.92 0" data-sc-kinetic="chars">Fraunces</h1>
+      </div>
+
+      <div class="hero__foot">
+        <p class="sc-lede hero__line" data-sc-cue="0 0.95 0">
+          Satu keluarga huruf dengan satu sumbu yang mengubah bentuknya
+          dari 9 pt sampai 144 pt. Beratnya bisa kamu atur di bawah.
+        </p>
+      </div>
+      <span class="gerak ui" aria-hidden="true">Gulir · 9 → 144</span>
+    </div>
+  </section>
+
+  <!-- 2 · KETEGANGAN — flow, masuk sekali, tanpa gerak gulir -->
+  <section class="sc-section" data-sc-act="flow" data-sc-drift="#E7DFCF">
+    <div class="sc-wrap statements" data-sc-in data-sc-stagger="110">
+      <p class="statement">
+        <span class="ui">01 · ukuran teks</span>
+        Di 9 pt yang dibutuhkan bukan keanggunan, tapi ketahanan:
+        x-height lebih tinggi, spasi lebih longgar, <b>garis rambut menebal.</b>
+      </p>
+      <p class="statement statement--right">
+        <span class="ui">02 · ukuran judul</span>
+        Di 144 pt yang dibutuhkan justru sebaliknya. Kontras menajam,
+        spasi menutup, dan di atas 18 px <b>huruf wonky-nya ikut menyala.</b>
+      </p>
+      <p class="statement statement--mid">
+        <span class="ui">03 · satu file</span>
+        Dua kebutuhan itu biasanya dua potongan terpisah.
+        Fraunces menyelesaikannya dengan satu sumbu: <b>opsz.</b>
+      </p>
+    </div>
+  </section>
+
+  <!-- 3 · BALIK — pin, dua spesimen dibuka oleh gulir -->
+  <section data-sc-act="pin" data-sc-span="2.4" data-sc-drift="#F0E9DB">
+    <div data-sc-stage class="cuts__stage">
+      <div class="cuts__head">
+        <p class="ui">Dua potongan, satu rangka</p>
+        <p class="ui">Ukuran render sama</p>
+      </div>
+
+      <div class="cuts__pair">
+        <div class="cuts__cell cuts__cell--small" data-sc-cue="0 0.96 0" data-sc-rise="0" data-sc-parallax="0.05">
+          <p class="cuts__figure">Halaman</p>
+          <p class="ui">opsz 9</p>
+          <p class="cuts__note sc-body">
+            Badan kokoh, kontras rendah. Dibuat untuk dibaca dalam waktu lama.
+          </p>
+        </div>
+        <div class="cuts__cell cuts__cell--large" data-sc-cue="0 0.97 0" data-sc-rise="0" data-sc-parallax="-0.05">
+          <p class="cuts__figure">Halaman</p>
+          <p class="ui">opsz 144</p>
+          <p class="cuts__note sc-body">
+            Kontras tinggi, garis rambut. Dibuat untuk dilihat dari jauh.
+          </p>
+        </div>
+      </div>
+
+      <p class="ui cuts__foot">Yang berbeda hanya satu angka di font-variation-settings.</p>
+    </div>
+  </section>
+
+  <!-- 4 · BUKTI — flow, angka yang bisa diperiksa -->
+  <section class="sc-section" data-sc-act="flow" data-sc-drift="#EAE2D2">
+    <div class="sc-wrap spec-layout">
+      <div class="sc-stack" data-sc-in data-sc-stagger="80">
+        <h2 class="sc-display sc-display--md">Angkanya terbuka.</h2>
+        <p class="sc-body">
+          Fraunces adalah huruf display bergaya Old Style yang mengacu pada wajah
+          awal abad ke-20 seperti Windsor, Souvenir, dan Cooper. Dirilis di bawah
+          SIL Open Font License 1.1, jadi boleh dipakai di produk komersial.
+        </p>
+      </div>
+
+      <table class="spec" data-sc-in>
+        <caption>Sumbu variabel · sumber: README Fraunces</caption>
+        <thead>
+          <tr><th scope="col">Sumbu</th><th scope="col">Rentang</th><th scope="col">Yang berubah</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>opsz</td><td>9 – 144 <small>default 144</small></td><td>Kontras, x-height, spasi, lebar huruf</td></tr>
+          <tr><td>wght</td><td>100 – 900 <small>default 900</small></td><td>Berat, dari Thin sampai Black</td></tr>
+          <tr><td>SOFT</td><td>0 – 100 <small>default 100</small></td><td>Kebulatan bentuk di ujung optik kecil</td></tr>
+          <tr><td>WONK</td><td>0 – 1 <small>default 1</small></td><td>Substitusi huruf miring gaya Windsor</td></tr>
+        </tbody>
+      </table>
+
+      <p class="sc-body spec__note">
+        Halaman ini memakai subset latin dengan dua sumbu saja, opsz dan wght,
+        supaya berkasnya tetap 66 KB. Karena itu SOFT dan WONK tidak bisa
+        dimainkan di sini, walau keduanya ada di keluarga aslinya.
+      </p>
+    </div>
+  </section>
+
+  <!-- 5 · PUNCAK — pin, opsz digerakkan gulir, satu-satunya gerak -->
+  <section data-sc-act="pin" data-sc-span="3.6" data-sc-drift="#E9E1D0">
+    <div data-sc-stage class="axis__stage">
+      <p class="ui axis__label">Sumbu opsz · digerakkan oleh gulir</p>
+      <p class="axis__word" aria-hidden="true">kontras</p>
+      <p class="axis__read">opsz <span id="opsz-out">9</span></p>
+      <p class="axis__cap sc-body">
+        Angka itu bergerak dari 9 ke 144 selama kamu menggulir. x-height turun,
+        spasi menutup, kontras naik — semua dari satu berkas, satu baris CSS.
+      </p>
+    </div>
+  </section>
+
+  <!-- 6 · PENUTUP — flow, halaman berbalik ke tinta, satu tautan -->
+  <section class="close" id="selesai" data-sc-act="flow">
+    <div class="close__stage" data-sc-spotlight>
+      <div class="close__inner" data-sc-in data-sc-stagger="90">
+        <p class="ui">Selesai</p>
+        <h2 class="close__title">Filenya terbuka. Bawa pulang.</h2>
+        <p class="sc-body">
+          Fraunces dibuat oleh Undercase Type dan dirilis di bawah SIL Open Font
+          License 1.1. Empat sumbu, satu keluarga, nol biaya lisensi.
+        </p>
+        <a class="close__cta" href="https://github.com/undercasetype/Fraunces"
+           target="_blank" rel="noopener" data-sc-magnet="0.22">Unduh Fraunces</a>
+      </div>
+
+      <footer class="foot">
+        <p>
+          Halaman ini spesimen buatan Sulthon Shobrie, bukan situs resmi Fraunces.
+          Teks antarmuka memakai Archivo (OFL 1.1). Gerak gulir memakai
+          scrollcraft. <a href="https://github.com/SulthonShobrie" target="_blank" rel="noopener">Kode dan proyek lain</a>.
+        </p>
+        <p class="ui">2026</p>
+      </footer>
+    </div>
+  </section>
+
+</main>
+
+<div class="beban">
+  <label class="beban__label ui" for="berat">Berat <b id="berat-out">400</b></label>
+  <input class="beban__range" id="berat" type="range" min="100" max="900" step="10" value="400"
+         aria-label="Ketebalan huruf, 100 sampai 900">
+  <span class="beban__read ui" aria-hidden="true">wght</span>
+</div>
+
+<script src="scrollcraft.js"></script>
+<script>ScrollCraft.mount(document.body);</script>
+<script src="assets/page.js"></script>
+</body>
+</html>

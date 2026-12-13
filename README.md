@@ -1,0 +1,100 @@
+# Fraunces — spesimen dua sumbu
+
+Halaman spesimen untuk keluarga huruf **Fraunces** (Undercase Type, SIL Open Font
+License 1.1). Dibuat sebagai proyek portofolio keempat: bukan template satu
+halaman, bukan kalkulator, bukan mesin spreadsheet — kali ini halaman yang
+bergerak saat digulir dan berubah bentuk saat satu angka diubah.
+
+Live: https://sulthonshobrie.github.io/spesimen-fraunces/
+
+Halaman ini bukan situs resmi Fraunces. Isi teknisnya (rentang sumbu, sumbu WONK
+nonaktif di bawah 18 px, rujukan Windsor/Souvenir/Cooper, lisensi) diambil dari
+[README repositori Fraunces](https://github.com/undercasetype/Fraunces).
+
+## Yang bisa dilakukan pengunjung
+
+- **Gulir** menjalankan enam bagian dengan perilaku berbeda, bukan satu efek
+  diulang enam kali.
+- **Penggeser berat** di bawah menulis satu variabel (`--berat`) ke akar
+  dokumen; seluruh huruf judul di halaman ikut berubah, dari 100 sampai 900.
+- **Sumbu optik** di bagian kelima digerakkan oleh posisi gulir: `opsz` berjalan
+  9 → 144 dan angka live-nya terbaca. x-height turun, spasi menutup, kontras naik.
+
+## Struktur
+
+| Bagian | Device | Alasan |
+|---|---|---|
+| 1 Pembuka | `pin` + `cue` + `kinetic` + `parallax` | satu kata sebesar layar, latar bergerak lebih lambat |
+| 2 Ketegangan | `flow` + `in` + `stagger` | tiga kalimat, halaman berhenti bergerak |
+| 3 Balik | `pin` + `cue` + `parallax` | dua potongan optik disandingkan, ukuran render sama |
+| 4 Bukti | `flow` + `in` | tabel sumbu yang bisa diperiksa, bukan klaim |
+| 5 Puncak | `pin` + `--sc-p` | satu-satunya bagian yang mengubah hurufnya sambil digulir |
+| 6 Penutup | `flow` + `spotlight` + `magnet` | kertas menjadi tinta, satu tautan |
+
+Empat keluarga device, tidak ada yang berurutan sama. Total 11 viewport-tinggi.
+
+## Keputusan
+
+- **Palet kertas, bukan hitam.** Rekomendasi sistem desain dari skill
+  `ui-ux-pro-max` untuk "typeface specimen" keluar sebagai hitam murni + aksen
+  putih, persis tiga situs sebelumnya. Ditolak: halaman tentang huruf cetak
+  lebih jujur di atas kertas, dan satu lagi situs gelap akan terlihat seperti
+  template yang sama. Yang diambil dari rekomendasi itu: pola *scroll-triggered
+  storytelling* (indikator progres, tiap bab punya CTA, urutan DOM tetap utuh)
+  dan radar aksesibilitasnya.
+- **Fraunces sendiri sebagai wajah halaman.** Rekomendasi tipografi skill
+  menunjuk Plus Jakarta Sans; untuk spesimen huruf, huruf yang dipertanyakan
+  harus jadi wajahnya. Archivo hanya untuk teks antarmuka.
+- **Tanpa `scrub`, tanpa `pan`.** Tidak ada footage, dan ini bukan katalog.
+  Memaksakan salah satunya akan menghasilkan efek yang tidak dibutuhkan isinya.
+- **Tanpa aset hasil generasi.** Tidak ada kunci KIE, dan delapan foto hasil
+  generasi untuk brand fiktif akan terlihat bagus tapi bisa ditukar dengan brand
+  apa pun. Tipografi sebagai citra adalah satu-satunya jawaban jujur.
+- **Satu aksi, satu label.** "Unduh Fraunces" di bar atas dan di penutup, menuju
+  repositori aslinya.
+
+## Verifikasi
+
+Semua angka di bawah ini keluar dari skrip, bukan dari perkiraan.
+
+```bash
+# pratinjau tiap posisi gulir + deteksi bagian mati
+node ../scroll-craft/scripts/shoot.mjs --url http://localhost:4500 --out lab/desktop --steps 3
+node ../scroll-craft/scripts/shoot.mjs --url http://localhost:4500 --out lab/mobile --steps 3 --width 390 --height 844
+node ../scroll-craft/scripts/shoot.mjs --url http://localhost:4500 --out lab/reduced --steps 3 --reduced-motion
+
+# perilaku + aksesibilitas dasar (butuh `npm i playwright-core` sekali)
+node lab/check.mjs
+```
+
+Hasil yang dicek:
+
+- 11,0 viewport-tinggi, 6 bagian, **tidak ada bagian mati** saat digulir.
+- Tidak ada overflow horizontal di 390, 768, dan 1440 px.
+- Tidak ada error konsol; kedua berkas huruf berstatus `loaded`.
+- Penggeser 400 → 900 benar-benar mengubah `font-variation-settings` pada `h1`
+  dan `h2`, bukan hanya pada contoh di sebelahnya.
+- `opsz` terbaca 9 di awal bagian kelima dan 144 di akhir.
+- Teks sekunder 6,1:1 dan aksen 5,5:1 di atas kertas; teks penutup 6,7:1 di atas
+  tinta.
+- Reduced motion: tidak ada parallax, tidak ada animasi cue posisi, `opsz`
+  langsung 144, seluruh isi tetap terbaca.
+
+## Batasan
+
+- Diuji di Brave (Chromium) saja, desktop dan headless. Firefox/Safari belum.
+- Berkas huruf yang disertakan adalah subset latin **dua sumbu** (opsz, wght),
+  jadi SOFT dan WONK tidak bisa dimainkan di halaman ini walau ada di keluarga
+  aslinya. Ini disebutkan juga di dalam halaman.
+- Penggeser berat tidak disimpan antar kunjungan.
+- Di bawah 640 px, angka latar "144" di pembuka disembunyikan supaya tidak
+  bertabrakan dengan kata utama.
+- Grafik dan isi tidak memakai data pengguna; tidak ada analytics.
+
+## Lisensi
+
+Kode halaman: MIT (lihat `LICENSE`).
+Fraunces: SIL OFL 1.1, `assets/fonts/OFL.txt`.
+Archivo: SIL OFL 1.1, `assets/fonts/OFL-Archivo.txt`.
+
+Mesin gerak gulir: `scrollcraft.css` dan `scrollcraft.js` disertakan apa adanya.
