@@ -26,14 +26,19 @@ nonaktif di bawah 18 px, rujukan Windsor/Souvenir/Cooper, lisensi) diambil dari
 
 | Bagian | Device | Alasan |
 |---|---|---|
-| 1 Pembuka | `pin` + `cue` + `kinetic` + `parallax` | satu kata sebesar layar, latar bergerak lebih lambat |
+| 1 Pembuka | `pin` + `cue` + `kinetic` + `parallax` + settle | satu kata sebesar layar, mengecil dan terangkat selama bagian ditahan |
 | 2 Ketegangan | `flow` + `in` + `stagger` | tiga kalimat, halaman berhenti bergerak |
-| 3 Balik | `pin` + `cue` + `parallax` | dua potongan optik disandingkan, ukuran render sama |
+| 3 Balik | `pin` + `cue` + `parallax` + settle | dua potongan optik disandingkan, bergeser saling menjauh |
 | 4 Bukti | `flow` + `in` | tabel sumbu yang bisa diperiksa, bukan klaim |
 | 5 Puncak | `pin` + `--sc-p` | satu-satunya bagian yang mengubah hurufnya sambil digulir |
 | 6 Penutup | `flow` + `spotlight` + `magnet` | kertas menjadi tinta, satu tautan |
 
-Empat keluarga device, tidak ada yang berurutan sama. Total 11 viewport-tinggi.
+Empat keluarga device, tidak ada yang berurutan sama. Total 9,5 viewport-tinggi.
+Bagian yang dipin tidak berdiri diam: isinya mengecil (`scale` 1 → 0,86 / 0,9 /
+0,93), terangkat 68–77 px, dan dua kolom di bagian 3 bergeser saling menjauh
+sepanjang tahanannya. Itu juga alasan setiap `cue` di bagian pin berhenti di
+p = 1 dengan `rampOut` 0,04–0,05, bukan memudar di 0,9 dan meninggalkan layar
+kosong hampir satu viewport.
 
 ## Keputusan
 
@@ -68,11 +73,16 @@ node ../scroll-craft/scripts/shoot.mjs --url http://localhost:4500 --out lab/red
 # perilaku + aksesibilitas dasar (butuh `npm i playwright-core` sekali)
 node lab/check.mjs
 node lab/smooth.mjs
+node lab/motion.mjs
 ```
 
 Hasil yang dicek:
 
-- 11,0 viewport-tinggi, 6 bagian, **tidak ada bagian mati** saat digulir.
+- 9,5 viewport-tinggi, 6 bagian, **tidak ada bagian mati** saat digulir.
+- `lab/motion.mjs` membandingkan tiap bagian pada p = 0,02 dan p = 0,95: ketiga
+  bagian pin melaporkan geseran (`hero__center` naik 77 px, skala 1 → 0,867;
+  `cuts__pair` skala 1 → 0,905; `axis__word` naik 68 px, skala 1 → 0,934),
+  dan dengan `prefers-reduced-motion` ketiganya melaporkan 0 px / skala 1,000.
 - Tidak ada overflow horizontal di 390, 768, dan 1440 px.
 - Tidak ada error konsol; kedua berkas huruf berstatus `loaded`.
 - Penggeser 400 → 900 benar-benar mengubah `font-variation-settings` pada `h1`

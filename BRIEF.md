@@ -97,7 +97,13 @@ yang menaikkan opsz-nya sambil kamu gulir."
 | 6 Penutup | `flow` + spotlight + magnet | Halaman berhenti bergerak dan berbalik ke tinta |
 
 Empat keluarga device (pin, flow/in, reveal/cue, pointer), tidak ada yang
-berurutan sama (pin > flow > pin > flow > pin > flow). Total 11 viewport-tinggi.
+berurutan sama (pin > flow > pin > flow > pin > flow). Total 9,5 viewport-tinggi.
+
+Satu gerak tambahan yang tidak datang dari engine: tiap bagian pin memakai
+`--sc-p` untuk mengecilkan dan mengangkat isinya (skala 1 → 0,86 / 0,9 / 0,93,
+geser 68–77 px), dan dua kolom di act 3 bergeser saling menjauh. Tanpa itu
+tahanan pin terbaca sebagai halaman yang rusak. `cue` di bagian pin juga
+berhenti di p = 1, bukan memudar di 0,9.
 
 ## Yang sengaja tidak ada
 

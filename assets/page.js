@@ -92,7 +92,8 @@
   if (close && bar && beban) {
     var sync = function () {
       var top = close.getBoundingClientRect().top;
-      bar.classList.toggle('bar--dark', top < 48);
+      var dark = top < 48;
+      bar.classList.toggle('bar--dark', dark);
       beban.hidden = top < innerHeight * 0.72;
     };
     addEventListener('scroll', sync, { passive: true });

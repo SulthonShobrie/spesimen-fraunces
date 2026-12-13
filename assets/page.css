@@ -66,6 +66,26 @@ p, li, td { text-wrap: pretty; }
   font-variation-settings: "wght" 500;
 }
 
+/* --------------------------------------------------------- pinned stage --
+   Bagian yang dipin memegang posisinya, jadi tanpa gerak di dalamnya guliran
+   terasa tidak terjadi apa-apa. Isi tiap stage mengecil dan terangkat sedikit
+   sepanjang pin: dari p=0 ke p=1 bentuknya berubah walau layar diam. */
+.hero__stage,
+.cuts__stage,
+.axis__stage {
+  --settle: var(--sc-p, 0);
+}
+.hero__center {
+  transform: translateY(calc(var(--settle) * -9vh)) scale(calc(1 - var(--settle) * 0.14));
+}
+.hero__foot { transform: translateY(calc(var(--settle) * -6vh)); }
+.cuts__pair { transform: scale(calc(1 - var(--settle) * 0.1)); }
+.cuts__head { transform: translateY(calc(var(--settle) * 6vh)); }
+.axis__word { transform: translateY(calc(var(--settle) * -8vh)) scale(calc(1 - var(--settle) * 0.07)); }
+@media (prefers-reduced-motion: reduce) {
+  .hero__center, .hero__foot, .cuts__pair, .cuts__head, .axis__word { transform: none; }
+}
+
 /* ----------------------------------------------------------------- top bar -- */
 .bar {
   position: fixed;
