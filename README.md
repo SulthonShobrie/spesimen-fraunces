@@ -15,8 +15,10 @@ nonaktif di bawah 18 px, rujukan Windsor/Souvenir/Cooper, lisensi) diambil dari
 
 - **Gulir** menjalankan enam bagian dengan perilaku berbeda, bukan satu efek
   diulang enam kali.
-- **Penggeser berat** di bawah menulis satu variabel (`--berat`) ke akar
-  dokumen; seluruh huruf judul di halaman ikut berubah, dari 100 sampai 900.
+- **Penggeser berat** di bawah (langkah 1, bukan 10) menulis satu variabel
+  (`--berat`) ke akar dokumen; seluruh huruf judul di halaman ikut berubah, dari
+  100 sampai 900. Nilainya tidak melompat: `page.js` mengantar angka ke target
+  tiap frame.
 - **Sumbu optik** di bagian kelima digerakkan oleh posisi gulir: `opsz` berjalan
   9 → 144 dan angka live-nya terbaca. x-height turun, spasi menutup, kontras naik.
 
@@ -65,6 +67,7 @@ node ../scroll-craft/scripts/shoot.mjs --url http://localhost:4500 --out lab/red
 
 # perilaku + aksesibilitas dasar (butuh `npm i playwright-core` sekali)
 node lab/check.mjs
+node lab/smooth.mjs
 ```
 
 Hasil yang dicek:
@@ -74,6 +77,10 @@ Hasil yang dicek:
 - Tidak ada error konsol; kedua berkas huruf berstatus `loaded`.
 - Penggeser 400 → 900 benar-benar mengubah `font-variation-settings` pada `h1`
   dan `h2`, bukan hanya pada contoh di sebelahnya.
+- `lab/smooth.mjs` mengukur perjalanannya, bukan hanya titik akhirnya:
+  berat melewati 510 → 756 → 847 → 880 → 900 dalam ±320 ms, dan `opsz` menyusul
+  gulir (97 → 120 → 127 → 130) lalu berhenti di 130,49 pada p = 0,9. Di
+  `prefers-reduced-motion` keduanya langsung ke nilai akhir.
 - `opsz` terbaca 9 di awal bagian kelima dan 144 di akhir.
 - Teks sekunder 6,1:1 dan aksen 5,5:1 di atas kertas; teks penutup 6,7:1 di atas
   tinta.
@@ -87,6 +94,9 @@ Hasil yang dicek:
   jadi SOFT dan WONK tidak bisa dimainkan di halaman ini walau ada di keluarga
   aslinya. Ini disebutkan juga di dalam halaman.
 - Penggeser berat tidak disimpan antar kunjungan.
+- `font-variation-settings` tidak diinterpolasi Chrome, jadi kehalusan berat dan
+  opsz dikerjakan di JS (bukan transisi CSS). Ongkosnya satu rAF loop yang
+  membaca `--sc-p` selama halaman terbuka.
 - Di bawah 640 px, angka latar "144" di pembuka disembunyikan supaya tidak
   bertabrakan dengan kata utama.
 - Grafik dan isi tidak memakai data pengguna; tidak ada analytics.

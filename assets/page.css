@@ -51,6 +51,9 @@ h1, h2, .statement, .axis__word, .cuts__figure, .bar__mark, .close__title,
   font-weight: var(--berat);
 }
 
+/* The slider is walked in JS (font-variation-settings is not interpolated by
+   Chrome), so no CSS transition here: it would only delay the readout. */
+
 .sc-body, p, li, td, th { color: var(--sc-ink-soft); }
 p, li, td { text-wrap: pretty; }
 
